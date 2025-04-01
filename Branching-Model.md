@@ -1,28 +1,57 @@
 
 ## Table of Contents
 1. [Example](#branching-model-example)
-2. [How To](#how-to)
-3. [Procedure](#procedure)
-4. [Reason](#reason)
-5. [External Links](#external-links)
+2. [Branch Structure](#branch-structure)
+3. [Reason](#reason)
 
 ## Branching Model Example
-![image](https://github.com/user-attachments/assets/0ae294ab-6179-4c53-ace5-f57a7e13992f)
+![image](https://github.com/user-attachments/assets/0fd9436e-71c3-4548-831b-05a03f6fd30e)
 
 
-## How To
-The main branch is locked. Only fully functioning versions are stored on it.
+## Branch Structure:
+**main:**
+- The main branch is locked and contains only stable, production-ready code.
+- No direct commits are allowed. Changes can only be merged into main via pull requests (PRs) from the dev branch.
+- A pull request to main requires approval from at least four other team member.
 
-Changes to the project and new features are pushed to the development branch. The development branch is therefore used as the head branch for development.
+**dev:**
+- The dev branch is the primary development branch where all new features, bug fixes, and other changes are merged.
+- All work is integrated and tested here before being considered for release to main.
+- Pull requests to dev must be reviewed and approved by at least one team member.
 
-If the program works safely and stably on the development branch, it can be pushed to the main branch. The confirmation of another member is required for the pull request as a safeguard. No changes are made to the main as long as it has not been confirmed by another member.
+**feature/bug branches:**
 
+- These branches are short-lived and merged back into dev once the task is complete.
+- For every new feature, bug fix, or task, a new branch is created from dev.
+- Branch names follow the convention:
+`feature/123-add-user-authentication`
+`bugfix/456-fix-login-error`
+- Changes are committed to the feature/bug branch using conventional commits to maintain a clear and consistent commit history. 
+- Example commit messages:
+`feat: add user authentication`
+`fix: resolve login error`
+`test: add unit tests for login functionality`
+`docs: update README with authentication details`
 
-## Procedure
-Issues are created for methods as well as classes and documentation or tests. A branch is created for each issue and the issue is labelled with the person who makes the changes. The issues are created in such a way that they are small and do not contain large classes that are to be processed.
-
-Changes to the development branch were only made and approved in consultation with all team members.
 
 ## Reason
-Creating small issues and the branches from them should prevent possible merge conflicts. 
+**1.Small, Focused Changes:**
 
+Break down tasks into small, manageable issues to minimize merge conflicts and simplify reviews.
+
+**2.Collaboration:**
+
+Discuss changes with the team before merging into dev to ensure alignment and avoid conflicts.
+
+**3.Code Reviews:**
+
+All pull requests must be reviewed by at least one team member before merging.
+
+**4.Conventional Commits:**
+
+Use conventional commit messages to maintain a clear and consistent commit history.
+
+**5.Automated Testing:**
+
+Ensure all changes pass automated tests and CI checks before merging.
+Creating small issues and the branches from them should prevent possible merge conflicts. 
