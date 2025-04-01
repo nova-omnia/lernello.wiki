@@ -4,8 +4,8 @@
 |----------------------------------------------|---------|
 | Brodbeck Léon (PO)                           | ✅       |
 | Arnel Deomic (SM)                            | ✅       |
-| Liebhart Daniel (Dozent)                     | ✅       |
-| Decurtins Johanna (Stakeholder)              | ✅       |
+| Liebhart Daniel (Dozent)                     | ❌       |
+| Decurtins Johanna (Stakeholder)              | ❌       |
 | Ismaili Hajir                                | ✅       |
 | Johnson Michal                               | ✅       |
 | Maag Julian                                  | ✅       |
