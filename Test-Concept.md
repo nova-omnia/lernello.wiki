@@ -1,3 +1,11 @@
+
+## Table of Contents
+1. [Objective](#objective)
+2. [Test types](#test-types)
+3. [Test environment](#test-environment)
+4. [Test planning](#test-planning)
+5. [Test Results](#test-results)
+
 ## Objective
 
 The objective of the test concept is to ensure that the defined tests pass successfully and that the main functions of Lernello are covered by automated tests. Manual tests should mainly be carried out by the developer during development.
@@ -20,16 +28,13 @@ The commands `./gradlew run` for execution and `./gradlew test` for performing t
 The automated tests should be created during the implementation of the functions in accordance with the previous agreements in the team and then tested mutually. Manual tests are carried out during the implementation phase. At the end, the tool is fully tested, both manually and automatically.
 Implementation should be completed one week before the submission deadline to allow sufficient time for any error corrections.
 
-## Test report
-The tests are divided into **automated** and **manual** tests, covering positive and negative scenarios using equivalence classes. The focus is on classes with relationships to the domain layer, but important infrastructure and other relevant classes are also included.
-
 ---
+# Test Results
+This testing concept provides a comprehensive approach for validating the functionality of the Lernello system. The **automated test cases** ensure the core logic of the application functions as expected, while the **manual test cases** focus on user interactions and more complex scenarios that require human judgment.
 
-# Automated Test Cases
 
+## Automated Test Cases
 The automated test cases focus on verifying the core logic and behavior of each class. These tests should be executed automatically and continuously to catch regressions early.
-
-## Test Results
 
 ### Class: `ch.nova_omnia.lemello.model.data.FileTest`
 
@@ -81,10 +86,7 @@ The automated test cases focus on verifying the core logic and behavior of each 
 | Ensure UUID is generated for learning units. | `testLearningUnitUuidGeneration()` | Name: `Test Learning Unit` | ✅ |
 | Verify association with learning kit. | `testLearningUnitAssociationWithLearningKit()` | Kit: `Test Learning Kit` | ✅ |
 
----
-
-# Manual Test Cases
-
+## Manual Test Cases
 The manual test cases focus on testing the user interaction and verifying more complex scenarios that cannot be easily automated. These tests require human validation, especially for UI-related functionality and end-to-end processes.
 
 ### Login
@@ -139,14 +141,4 @@ The manual test cases focus on testing the user interaction and verifying more c
 | Check email content correctness (subject, body, placeholders) | Inspect received email in inbox    | –                                  | ✅ |
 | Validate error handling for unreachable email addresses      | Use an invalid domain/test address | Invalid email address (e.g., test@invalid) | ✅ |
 
-### Additional Verification Steps
-1. Confirm all localized texts (if applicable) are displayed correctly.  
-2. Check that any URL or direct link to restricted pages without proper authentication redirects to a login page.  
-3. Validate spellings and label correctness on all main UI elements.  
-
----
-
-## Summary
-
-This testing concept provides a comprehensive approach for validating the functionality of the Lernello system. The **automated test cases** ensure the core logic of the application functions as expected, while the **manual test cases** focus on user interactions and more complex scenarios that require human judgment.
 
