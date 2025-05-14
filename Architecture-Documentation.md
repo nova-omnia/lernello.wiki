@@ -5,7 +5,7 @@
  
 # Class Diagram
 
-[Klassendiagram.pdf](https://github.com/nova-omnia/lernello/blob/dev/documentation/uml.md)
+[Klassendiagram.md](https://github.com/nova-omnia/lernello/blob/dev/documentation/uml.md)
 
 --- 
 
