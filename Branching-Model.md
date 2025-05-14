@@ -10,13 +10,13 @@
 
 ## Branch Structure:
 **main:**
-- The main branch is locked and contains only stable, production-ready code.
+- The main branch is locked and contains only stable, production-ready code (deployed).
 - No direct commits are allowed. Changes can only be merged into main via pull requests (PRs) from the dev branch.
-- A pull request to main requires approval from at least four other team member.
+- A pull request to main requires approval from all the other team members.
 
 **dev:**
 - The dev branch is the primary development branch where all new features, bug fixes, and other changes are merged.
-- All work is integrated and tested here before being considered for release to main.
+- All work is integrated and tested here before being considered for release to main (before deployment).
 - Pull requests to dev must be reviewed and approved by at least one team member.
 
 **feature/bug branches:**
