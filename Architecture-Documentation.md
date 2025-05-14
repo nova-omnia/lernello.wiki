@@ -5,7 +5,7 @@
  
 # Class Diagram
 
-[Klassendiagram.pdf](https://github.com/nova-omnia/lernello/blob/dev/documentation/TranslatedBlock.drawio)
+[Klassendiagram.pdf](https://github.com/nova-omnia/lernello/blob/dev/documentation/uml.md)
 
 --- 
 
