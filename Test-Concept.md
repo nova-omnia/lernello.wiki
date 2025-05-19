@@ -1,93 +1,41 @@
-
 ## Table of Contents
 1. [Objective](#objective)
-2. [Test types](#test-types)
-3. [Test environment](#test-environment)
-4. [Test planning](#test-planning)
+2. [Test Types](#test-types)
+3. [Test Environment](#test-environment)
+4. [Test Planning](#test-planning)
 5. [Test Results](#test-results)
 
 ## Objective
 
-The objective of the test concept is to ensure that the defined tests pass successfully and that the main functions of Lernello are covered by automated tests. Manual tests should mainly be carried out by the developer during development.
+The objective of this test concept is to ensure that all essential functions of Lernello are covered by automated and manual tests. Automated tests are focused on the service layer, where the business logic resides. Manual testing is used primarily for user interface and interaction scenarios.
 
-## Test types
+## Test Types
 
-- Manual tests are used at all points where user interactions take place. This includes both the input of data by the user and the output of texts and other information to the user. In concrete terms, this means that all classes that are responsible for the user interface and interaction with the user should be tested manually.
+- **Manual Tests** are used for all areas where user interaction is involved. This includes both user inputs and outputs such as text, feedback, and UI behaviors. All components handling the user interface and interaction should be tested manually.
 
-- Automated tests should be used for the important or specifically selected functions of the tool. The defined functions can be found in this document under "Automated tests".
+- **Automated Tests** are strictly applied to classes in the **service layer**, where the core functionality is implemented. Testing other layers automatically was intentionally avoided as it does not add value in this context.
 
+## Test Environment
 
-## Test environment
-To ensure that the tool works smoothly and meets the requirements, it is crucial to test it in the VS-Code and Intellij environment.
+To ensure smooth operation and meet project requirements, testing is conducted in both the VS Code and IntelliJ environments.
 
-Procedure to run and test the tool according to the requirements. 
-The commands `./gradlew run` for execution and `./gradlew test` for performing the tests can be used for this purpose. These commands ensure consistent and reliable execution and testing of the tool in both development environments.
+Commands for execution and testing:
+- `./gradlew run` – to run the application
+- `./gradlew test` – to execute tests
 
+These commands ensure consistent behavior and reliable test execution across environments.
 
-## Test planning 
-The automated tests should be created during the implementation of the functions in accordance with the previous agreements in the team and then tested mutually. Manual tests are carried out during the implementation phase. At the end, the tool is fully tested, both manually and automatically.
-Implementation should be completed one week before the submission deadline to allow sufficient time for any error corrections.
+## Test Planning
+
+Automated tests should be written alongside the implementation of service layer features, in accordance with team agreements. Manual testing is done continuously during development. The goal is to complete development one week prior to submission, allowing time for final testing and bug fixing.
 
 ---
+
 # Test Results
-This testing concept provides a comprehensive approach for validating the functionality of the Lernello system. The **automated test cases** ensure the core logic of the application functions as expected, while the **manual test cases** focus on user interactions and more complex scenarios that require human judgment.
 
-
-## Automated Test Cases
-The automated test cases focus on verifying the core logic and behavior of each class. These tests should be executed automatically and continuously to catch regressions early.
-
-### Class: `ch.nova_omnia.lemello.model.data.FileTest`
-
-| Description | Method | Test Input/Scenario | Works |
-|-------------|--------|---------------------|--------|
-| Verify file creation with a valid name. | `testFileCreationWithName()` | Name: `Test_File.pdf` | ✅ |
-| Ensure UUID is generated and not null. | `testUUIDNotNull()` | File saved with name `Test_File.pdf` | ✅ |
-| Validate uniqueness of file names. | `testNameUnique()` | Two files with name `uniqueName.pdf` | ✅ |
-| Check name constraints (blank and length). | `testNameConstraints()` | Inputs: `"   "` (blank) and `a` repeated 256 times (too long) | ✅ |
-| Verify file is saved to storage path. | `testFileSave()` | File path: `${storage.path}/testFile` | ✅ |
-
-### Class: `ch.nova_omnia.lemello.model.data.FolderTest`
-
-| Description | Method | Test Input/Scenario | Works |
-|-------------|--------|---------------------|--------|
-| Create a folder with a valid name. | `testFolderCreationWithName()` | Name: `Test Folder` | ✅ |
-| Create a child folder with a parent. | `testFolderCreationWithParentFolder()` | Name: `Child Folder`, Parent: `Parent Folder` | ✅ |
-| Validate folder name constraints (blank, short, long). | `testFolderNameConstraints()` | Inputs: `""`, `"ab"`, `a` repeated 41 times | ✅ |
-| Check validation when updating name to invalid value. | `testValidationOnUpdate()` | Updated name: `ab` | ✅ |
-| Ensure UUID is generated for folders. | `testFolderUuidGeneration()` | Name: `Test Folder` | ✅ |
-| Associate sub-folders with a parent folder. | `testSubFoldersAssociation()` | Parent: `Parent Folder`, Child: `Child Folder` | ✅ |
-| Associate learning kits with a folder. | `testLearningKitsAssociation()` | Learning Kit: `Test Learning Kit`, Folder: `Test Folder` | ✅ |
-| Verify orphan removal for sub-folders. | `testOrphanRemoval()` | Parent folder deleted; child folder removed | ✅ |
-| Verify orphan removal for learning kits. | `testOrphanRemovalForLearningKits()` | Folder deleted; associated learning kit removed | ✅ |
-| Check empty associations for new folders. | `testEmptySubFoldersAndLearningKits()` | New folder: `Test Folder` | ✅ |
-| Create a deep folder hierarchy (3 levels). | `testDeepHierarchy()` | Hierarchy: Root → Level 1 → Level 2 | ✅ |
-| Create a folder with `null` parent. | `testNullParentFolder()` | Name: `Folder with Null Parent`, Parent: `null` | ✅ |
-| Prevent circular folder relationships. | `testCircularRelationship()` | Hierarchy: Root → Level 1 → Level 2 → Root | ✅ |
-
-### Class: `ch.nova_omnia.lemello.model.data.LearningKitTest`
-
-| Description | Method | Test Input/Scenario | Works |
-|-------------|--------|---------------------|--------|
-| Create a learning kit with name and folder. | `testLearningKitCreationWithNameAndFolder()` | Name: `Test Learning Kit`, Folder: `Test Folder` | ✅ |
-| Validate learning kit name constraints (blank, short, long). | `testLearningKitNameConstraints()` | Inputs: `""`, `"ab"`, `a` repeated 41 times | ✅ |
-| Check validation when updating name to invalid value. | `testValidationOnUpdate()` | Updated name: `ab` | ✅ |
-| Ensure UUID is generated for learning kits. | `testLearningKitUuidGeneration()` | Name: `Test Learning Kit` | ✅ |
-| Associate learning units with a learning kit. | `testLearningUnitsAssociation()` | Learning Unit: `Test Learning Unit` | ✅ |
-| Verify orphan removal for learning units. | `testOrphanRemovalForLearningUnits()` | Learning kit deleted; associated unit removed | ✅ |
-
-### Class: `ch.nova_omnia.lemello.model.data.LearningUnitTest`
-
-| Description | Method | Test Input/Scenario | Works? |
-|-------------|--------|---------------------|--------|
-| Create a learning unit with name and learning kit. | `testLearningUnitCreationWithNameAndLearningKit()` | Name: `Test Learning Unit`, Kit: `Test Learning Kit` | ✅ |
-| Validate learning unit creation with `null` learning kit. | `testLearningUnitCreationWithNullLearningKit()` | Kit: `null` | ✅ |
-| Check learning unit name constraints (blank, short, long). | `testLearningUnitNameConstraints()` | Inputs: `""`, `"ab"`, `a` repeated 41 times | ✅ |
-| Check validation when updating name to invalid value. | `testValidationOnUpdate()` | Updated name: `ab` | ✅ |
-| Ensure UUID is generated for learning units. | `testLearningUnitUuidGeneration()` | Name: `Test Learning Unit` | ✅ |
-| Verify association with learning kit. | `testLearningUnitAssociationWithLearningKit()` | Kit: `Test Learning Kit` | ✅ |
+This test strategy ensures that the critical logic in the service layer is verified through automated tests, while manual tests are used to validate user-facing behaviors and complex scenarios that require human judgment.
 
 ## Manual Test Cases
-The manual test cases focus on testing the user interaction and verifying more complex scenarios that cannot be easily automated. These tests require human validation, especially for UI-related functionality and end-to-end processes.
 
 ### Login
 | Description                                                                 | Method/Action                 | Testing Input/s                                      | Works |
@@ -140,5 +88,3 @@ The manual test cases focus on testing the user interaction and verifying more c
 | Send invitation email to a user (manual test in dev env)    | User action: trigger email sending | Valid email address                | ✅ |
 | Check email content correctness (subject, body, placeholders) | Inspect received email in inbox    | –                                  | ✅ |
 | Validate error handling for unreachable email addresses      | Use an invalid domain/test address | Invalid email address (e.g., test@invalid) | ✅ |
-
-
