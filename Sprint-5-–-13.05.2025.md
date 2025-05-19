@@ -14,14 +14,11 @@
 | Verdile Antonio                              | ✅       |
 
 
-## Grouping
-einfügen
+In this sprint, we only had a brief verbal discussion, as the project is now completed and no longer the main focus.
 
+The current distribution of remaining tasks is as follows:
 
-## Chosen Challenges
-We decided to chose two of the five groups because of the time limit of 30min.
-  
-einfügen
-
-## Measurements
-einfügen
+- **Hajir** and **Michael** are handling minor **bugfixes**.
+- **Léon**, **Michal**, and **Thunusan** are preparing the **non-technical project documentation** and deliverables.
+- **Arnel** and **Julian** are working on writing and finalizing **unit tests**.
+- **Josias** is responsible for **deploying the `main` branch** to the live project environment. 
